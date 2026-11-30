@@ -1,5 +1,7 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Art, Band, Corners, Head, Ico } from './Common'
+import { supabase } from '../lib/supabase'
+import '../styles/ucapan.css'
 
 export default function Rsvp({ data }) {
   const { rsvp, wedding, couple } = data
@@ -12,9 +14,41 @@ export default function Rsvp({ data }) {
   const [count, setCount] = useState(1)
   const [message, setMessage] = useState('')
   const [submitted, setSubmitted] = useState(false)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const [list, setList] = useState([])
 
-  const submit = (e) => {
+  const load = async () => {
+    const { data } = await supabase.rpc('rsvp_list')
+    if (data) setList(data)
+  }
+
+  useEffect(() => {
+    load()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  const submit = async (e) => {
     e.preventDefault()
+    setError('')
+    setSending(true)
+    const { error: err } = await supabase.rpc('rsvp_insert', {
+      p_name: name,
+      p_attendance: attendance,
+      p_guests: count,
+      p_message: message,
+    })
+    setSending(false)
+    if (err) {
+      setError('Gagal mengirim, coba lagi.')
+      return
+    }
+    if (message.trim()) {
+      setList((prev) => [
+        { name, attendance, guests: count, message, created_at: new Date().toISOString() },
+        ...prev,
+      ])
+    }
     setSubmitted(true)
   }
   const dec = () => setCount((c) => Math.max(1, c - 1))
@@ -40,7 +74,7 @@ export default function Rsvp({ data }) {
 
           {!submitted && (
             <form className="_gg-form_kb73h_578" noValidate onSubmit={submit}>
-              <p className="_gg-error_kb73h_612" role="alert" hidden />
+              <p className="_gg-error_kb73h_612" role="alert" hidden={!error}>{error}</p>
               <label className="_gg-field_kb73h_574" htmlFor="rsvpName">
                 <span>{f.name}</span>
                 <span className="_gg-input_kb73h_579">
@@ -119,7 +153,7 @@ export default function Rsvp({ data }) {
                 </span>
               </label>
 
-              <button type="submit" className="_gg-submit_kb73h_604">
+              <button type="submit" className="_gg-submit_kb73h_604" disabled={sending}>
                 <Ico id="gg-icon-kawung" />
                 {rsvp.submit}
                 <Ico id="gg-icon-kawung" />
@@ -136,6 +170,26 @@ export default function Rsvp({ data }) {
           )}
         </div>
       </div>
+
+      {list.length > 0 && (
+        <div className="ucapan-wrap">
+          <h3 className="ucapan-title">{f.message}</h3>
+          <ul className="ucapan-list">
+            {list.map((m, i) => (
+              <li className="ucapan-card" key={i}>
+                <div className="ucapan-head">
+                  <strong>{m.name || 'Tamu'}</strong>
+                  <span className="ucapan-tag">
+                    {m.attendance === 'attending' ? f.attending : f.notAttending}
+                    {m.attendance === 'attending' && m.guests ? ` · ${m.guests} tamu` : ''}
+                  </span>
+                </div>
+                <p className="ucapan-msg">{m.message}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </section>
   )
 }

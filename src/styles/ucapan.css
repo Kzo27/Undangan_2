@@ -1,0 +1,8 @@
+.ucapan-wrap{max-width:34rem;margin:2rem auto 0;text-align:left}
+.ucapan-title{margin:0 0 1rem;text-align:center;font-family:var(--font-display);font-weight:600;letter-spacing:.14em;font-size:1rem;text-transform:uppercase;color:var(--gg-ink)}
+.ucapan-list{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;max-height:24rem;overflow:auto}
+.ucapan-card{border:1.5px solid var(--secondary-color);border-radius:16px;background:color-mix(in srgb,#fff 60%,var(--gg-paper));padding:.9rem 1rem;box-shadow:0 8px 18px color-mix(in srgb,var(--gg-field) 8%,transparent)}
+.ucapan-head{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.ucapan-head strong{font-family:var(--font-body);font-weight:600;font-size:1rem;color:var(--gg-ink)}
+.ucapan-tag{font-size:.72rem;letter-spacing:.04em;color:var(--gg-muted);white-space:nowrap}
+.ucapan-msg{margin:.35rem 0 0;font-size:.92rem;line-height:1.5;color:var(--gg-ink);white-space:pre-wrap;overflow-wrap:anywhere}

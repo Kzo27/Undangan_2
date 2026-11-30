@@ -134,7 +134,7 @@ export default function App() {
         <Couple data={data} />
         <Story data={data} />
         <Events data={data} />
-        <Gallery data={data} />
+        {/* <Gallery data={data} /> */}
         <Gift data={data} />
         <Rsvp data={data} />
       </main>
