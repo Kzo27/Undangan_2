@@ -29,9 +29,9 @@ export default function Events({ data }) {
                 <p>{ev.date}</p>
                 <p className="_gg-event__place_kb73h_513">{ev.place}</p>
                 <p>{ev.address}</p>
-                {/* <a className="_gg-pill_kb73h_515" href={ev.mapLink} target="_blank" rel="noopener noreferrer">
+                <a className="_gg-pill_kb73h_515" href={ev.mapLink} target="_blank" rel="noopener noreferrer">
                   Lihat peta<Ico id="gg-icon-peta" />
-                </a> */}
+                </a>
               </div>
               <Art id="gg-cv-foliage" className="_gg-art_kb73h_299 _gg-event__fol_kb73h_514" viewBox="12 345 166 266" />
             </article>

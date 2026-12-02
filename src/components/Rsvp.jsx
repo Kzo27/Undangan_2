@@ -19,7 +19,7 @@ export default function Rsvp({ data }) {
   const [list, setList] = useState([])
 
   const load = async () => {
-    const { data } = await supabase.rpc('rsvp_list')
+    const { data } = await supabase.from('rsvp').select('*').order('created_at', { ascending: false })
     if (data) setList(data)
   }
 
@@ -32,12 +32,14 @@ export default function Rsvp({ data }) {
     e.preventDefault()
     setError('')
     setSending(true)
-    const { error: err } = await supabase.rpc('rsvp_insert', {
-      p_name: name,
-      p_attendance: attendance,
-      p_guests: count,
-      p_message: message,
-    })
+    const { error: err } = await supabase.from('rsvp').insert([
+      {
+        name: name,
+        attendance: attendance,
+        guests: count,
+        message: message,
+      },
+    ])
     setSending(false)
     if (err) {
       setError('Gagal mengirim, coba lagi.')

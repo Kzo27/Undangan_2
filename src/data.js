@@ -46,13 +46,13 @@ export const invitation = {
     heroKicker: 'The Wedding of',
     heroPhoto: `${MEDIA}/8cfcec70-8032-490f-9b61-72387c6151f3.jpg`,
     // Untuk countdown — format ISO (tanggal resepsi/akad)
-    date: '2026-12-05T08:00:00+07:00',
-    display: 'Sabtu, 5 Desember 2026',
-    weekday: 'Sabtu',
-    day: '5',
+    date: '2026-12-08T08:00:00+07:00',
+    display: 'Selasa, 8 Desember 2026',
+    weekday: 'Selasa',
+    day: '8',
     monthYear: 'Desember 2026',
-    city: 'Kayu Agung',
-    saveNote: 'Akad nikah pukul 08:00',
+    city: 'Kotanagaya',
+    saveNote: 'Unduh Mantu pukul 08:00',
   },
 
   quote: {
@@ -83,25 +83,12 @@ export const invitation = {
     items: [
       {
         roman: 'I',
-        icon: `${SPRITE}#gg-art-cincin`,
-        name: 'Akad Nikah',
-        time: '08:00 · Selesai',
-        date: 'Sabtu, 15 Desember 2025',
-        place: 'Rumah Mempelai Wanita',
-        address: 'Kayu Agung',
-        // mapLink: 'https://www.google.com/maps/search/?api=1&query=' +
-        //   encodeURIComponent('Masjid Al-Ikhlas Jl. Merdeka No. 123, Kotanagaya Pusat'),
-      },
-      {
-        roman: 'II',
         icon: `${SPRITE}#gg-art-pendopo`,
-        name: 'Resepsi',
-        time: '09:00 · Selesai',
-        date: 'Sabtu, 15 Desember 2025',
-        place: 'Rumah Mempelai Wanita',
-        address: 'Kayu Agung',
-        // mapLink: 'https://www.google.com/maps/search/?api=1&query=' +
-        //   encodeURIComponent('Grand Ballroom Hotel Jl. Sudirman No. 456, Kotanagaya Selatan'),
+        name: 'Unduh Mantu',
+        time: '08:00 · Selesai',
+        date: 'Selasa, 8 Desember 2026',
+        place: 'Rumah Mempelai Pria',
+        address: 'Kotanagaya',
       },
     ],
   },
@@ -153,7 +140,7 @@ export const invitation = {
   footer: {
     message: 'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.',
     creditAdorn: 'Undangan digital oleh', // kosongkan untuk tidak menampilkan
-    creditLink: 'https://github.com/Kzo27',
+    creditLink: 'https://wa.me/6285343927739',
     creditLinkText: 'KenzzCode',
   },
 
